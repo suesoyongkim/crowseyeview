@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>시제3호</title>
     <style>
+        @import url("https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&display=swap");
         * {
             margin: 0;
             padding: 0;
@@ -16,6 +17,9 @@
             background-color: #e3e3e3;
             color: black;
             font-family: 'Helvetica', 'Arial', sans-serif;
+            overflow: hidden;
+            overscroll-behavior: none;
+            overflow-anchor: none;
         }
 
         .canvas {
@@ -25,6 +29,8 @@
             background-color: #e3e3e3;
             flex-wrap: wrap;
             align-items: center; /* 수직 중앙 정렬 */
+            overflow: hidden;
+            overflow-anchor: none;
         }
 
         .pixel {
@@ -48,21 +54,33 @@
             transform: scale(1.2);
         }
 
-        .next-button {
+        .prev-button, .next-button {
+            appearance: none;
+            box-sizing: border-box;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             position: fixed;
             bottom: 20px;
-            right: 20px;
+            margin: 0;
+            padding: 10px 12px;
+            border: 0;
+            border-radius: 0;
+            background: #fff;
+            color: #000;
+            font-family: "Gothic A1", sans-serif;
             font-size: 16px;
-            padding: 10px 20px;
-            background-color: #007bff;
-            color: white;
-            border: none;
+            font-weight: 400;
+            line-height: 20px;
+            letter-spacing: 0;
+            white-space: nowrap;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: background-color .3s;
+            z-index: 100;
         }
-        .next-button:hover {
-            background-color: #0056b3;
-        }
+        .prev-button { left: 20px; }
+        .next-button { right: 20px; }
+        .prev-button:hover, .next-button:hover { background: #eee; }
 
         #movingText {
             position: fixed;
@@ -83,7 +101,8 @@
 <body>
     <div id="page2" class="container">
         <div class="canvas"></div>
-        <p id="movingText">마우스 커서로 자유롭게 오감도를 그리세요</p>
+
+        <button class="prev-button" type="button" onclick="location.href='index1.html'">Prev</button>
         <button class="next-button" onclick="location.href='index4.html'">Next</button>
     </div>
     <script>
@@ -103,7 +122,7 @@
             ];
 
             const getNeonColor = () => {
-                const neonColors = ['#ffffff', '#ff0000', 'ffff00', '#a9a9a9'];
+                const neonColors = ['#ffffff', '#ffff00', '#a9a9a9'];
                 return neonColors[Math.floor(Math.random() * neonColors.length)];
             };
 
@@ -143,6 +162,16 @@
             });
 
             createPixels();
+            // Preserve the original initial row spacing, without vertical redistribution
+            // when revealed words widen and create additional wrapped rows.
+            const pixels = [...canvas.querySelectorAll('.pixel')];
+            const rowCount = new Set(pixels.map(pixel => pixel.offsetTop)).size;
+            if (rowCount > 0) {
+                const gap = Math.max(0, (canvas.clientHeight - rowCount * 30) / rowCount);
+                canvas.style.alignContent = 'flex-start';
+                canvas.style.rowGap = `${gap}px`;
+                canvas.style.paddingTop = `${gap / 2}px`;
+            }
         });
     </script>
     <script>
