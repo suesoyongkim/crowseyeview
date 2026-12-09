@@ -35,6 +35,7 @@
 
             const createPixels = () => {
                 const cols = Math.floor(window.innerWidth / basePixelHeight);  // 가로 픽셀 수
+                canvas.style.setProperty("--pixel-cols", Math.max(1, cols));
                 const rows = Math.floor(window.innerHeight / basePixelHeight);  // 세로 픽셀 수
                 for (let row = 0; row < rows; row++) {
                     for (let col = 0; col < cols; col++) {

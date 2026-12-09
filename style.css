@@ -459,6 +459,55 @@ html[data-page="index1"] .moving-word {
     }
 }
 
+/* Poem 03 — index2.html */
+html[data-page="index2"],
+html[data-page="index2"] body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: #e3e3e3;
+    color: #000;
+    overflow: hidden;
+}
+
+html[data-page="index2"] #page2 {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+html[data-page="index2"] .canvas {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--pixel-cols, 1), 50px);
+    grid-auto-rows: 50px;
+    align-content: start;
+    justify-content: start;
+    overflow: hidden;
+}
+
+html[data-page="index2"] .pixel {
+    box-sizing: border-box;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #000;
+    opacity: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: 16px;
+    cursor: default;
+}
+
+html[data-page="index2"] .pixel.active {
+    position: relative;
+    z-index: 1;
+    color: #000;
+}
+
 /* Poem 04 */
 
 html[data-page="index4"] * {
@@ -554,7 +603,9 @@ html[data-page="intro"] .reading-section .reading-source-note {
 /* Navigation */
 
 html[data-page="intro"] .next-button,
+html[data-page="index2"] .next-button,
 html[data-page="index1"] .next-button,
+html[data-page="index2"] .prev-button,
 html[data-page="index1"] .prev-button,
 html[data-page="index4"] .prev-button,
 html[data-page="index4"] .go-to-first-button,
@@ -582,7 +633,9 @@ html[data-page="credit"] .button {
 }
 
 html[data-page="intro"] .next-button:hover,
+html[data-page="index2"] .next-button:hover,
 html[data-page="index1"] .next-button:hover,
+html[data-page="index2"] .prev-button:hover,
 html[data-page="index1"] .prev-button:hover,
 html[data-page="index4"] .prev-button:hover,
 html[data-page="index4"] .go-to-first-button:hover,
@@ -590,7 +643,9 @@ html[data-page="credit"] .button:hover {
     background: #eee;
 }
 
+html[data-page="index2"] .next-button,
 html[data-page="index1"] .next-button,
+html[data-page="index2"] .prev-button,
 html[data-page="index1"] .prev-button,
 html[data-page="index4"] .prev-button,
 html[data-page="index4"] .go-to-first-button,
@@ -599,11 +654,13 @@ html[data-page="credit"] .fixed-button {
     bottom: 20px;
 }
 
+html[data-page="index2"] .next-button,
 html[data-page="index1"] .next-button {
     right: 20px;
     z-index: 20;
 }
 
+html[data-page="index2"] .prev-button,
 html[data-page="index1"] .prev-button,
 html[data-page="index4"] .prev-button {
     left: 20px;
