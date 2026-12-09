@@ -8,7 +8,7 @@
 </head>
 <body>
   <button class="prev-button" type="button" onclick="location.href='intro.html'">Prev</button>
-    <button id="nextButton" class="next-button" onclick="location.href='index4.html'">Next</button>
+    <button id="nextButton" class="next-button" onclick="location.href='index2.html'">Next</button>
   <div class="title">Click to increase speed</div>
   <br>
   <br>
@@ -185,7 +185,7 @@
 
     document.addEventListener("DOMContentLoaded", startAnimation);
 
-    // 키보드 이동: 왼쪽 ← intro.html / 오른쪽 → index4.html
+    // 키보드 이동: 왼쪽 ← intro.html / 오른쪽 → index2.html
     // 버튼 클릭과 시어 애니메이션은 그대로 유지합니다.
     document.addEventListener('keydown', function (event) {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -201,7 +201,7 @@
       if (key === 'ArrowLeft' || key === 'Left') {
         destination = 'intro.html';
       } else if (key === 'ArrowRight' || key === 'Right') {
-        destination = 'index4.html';
+        destination = 'index2.html';
       }
 
       if (!destination) return;

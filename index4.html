@@ -14,7 +14,7 @@
         <div class="number">1</div>
     </div>
     
-    <button class="prev-button" type="button" onclick="location.href='index1.html'">Prev</button>
+    <button class="prev-button" type="button" onclick="location.href='index2.html'">Prev</button>
     <button class="go-to-first-button" onclick="goToFirstPage()">Next</button>
     <script>
         let gridSize = 2; // 초기 그리드 크기
@@ -99,7 +99,7 @@
     </script>
 
     <script>
-        // 왼쪽 방향키: 이전(index1.html), 오른쪽 방향키: 다음(credit.html)
+        // 왼쪽 방향키: 이전(index2.html), 오른쪽 방향키: 다음(credit.html)
         document.addEventListener('keydown', (event) => {
             if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
             // 스페이스바도 숫자 칸 클릭과 동일하게 그리드를 확장합니다.
@@ -108,7 +108,7 @@
                 if (!event.repeat) expandGrid();
                 return;
             }
-            const destination = event.key === 'ArrowLeft' ? 'index1.html'
+            const destination = event.key === 'ArrowLeft' ? 'index2.html'
                               : event.key === 'ArrowRight' ? 'credit.html'
                               : null;
             if (!destination) return;

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kr" data-page="index2">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시제3호</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="page2" class="container">
+        <div class="canvas"></div>
+        <button class="prev-button" type="button" onclick="location.href='index1.html'">Prev</button>
+    <button class="next-button" onclick="location.href='index4.html'">Next</button>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.querySelector('.canvas');
+            const basePixelHeight = 50;
+            const koreanWords = 
+            ['싸움하는', '사람은', '즉', '싸움하지', '아니하던', '사람이고', 
+            '또', '싸움하는', '사람은', '싸움하지', '아니하는', '사람이었기도', 
+            '하니까', '싸움하는', '사람이', '싸움하는', '구경을', '하고', '싶거든', 
+            '싸움하지', '아니하던', '사람이', '싸움하는', '것을', '구경하든지', 
+            '싸움하지', '아니하는', '사람이', '싸움하는', '구경을', '하든지', '싸움하지', 
+            '아니하던', '사람이나', '싸움하지', '아니하는', '사람이', '싸움하지', 
+            '아니하는', '것을', '구경하든지', '하였으면', '그만이다.'
+
+
+            ];
+
+            const getNeonColor = () => {
+                const neonColors = ['#ffffff', '#555555', '#ffff00', '#a9a9a9'];
+                return neonColors[Math.floor(Math.random() * neonColors.length)];
+            };
+
+            const createPixels = () => {
+                const cols = Math.floor(window.innerWidth / basePixelHeight);  // 가로 픽셀 수
+                const rows = Math.floor(window.innerHeight / basePixelHeight);  // 세로 픽셀 수
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        const pixel = document.createElement('div');
+                        pixel.classList.add('pixel');
+                        canvas.appendChild(pixel);
+                        setTimeout(() => {
+                            pixel.style.opacity = '1';
+                        }, (row * cols + col) * 10);  // 픽셀이 생성될 때 딜레이 추가
+                    }
+                }
+            };
+
+            let currentWordIndex = 0; // 순차적으로 단어를 가져오기 위한 인덱스
+
+            // 시의 단어를 박스에 즉시 표시합니다.
+            const revealPixel = (pixel) => {
+                if (!pixel) return;
+                const word = koreanWords[currentWordIndex];
+                const wordLength = word.length;
+                pixel.classList.add('active');
+                pixel.style.backgroundColor = getNeonColor();
+                pixel.style.width = `${wordLength * 20}px`;
+                pixel.innerText = word;
+                currentWordIndex = (currentWordIndex + 1) % koreanWords.length;
+            };
+
+            // 기존 마우스 인터랙션 유지: 커서가 지나는 박스의 단어/색상 변경.
+            canvas.addEventListener('mousemove', (e) => {
+                const x = Math.floor(e.pageX / basePixelHeight);
+                const y = Math.floor(e.pageY / basePixelHeight);
+                const index = y * Math.floor(window.innerWidth / basePixelHeight) + x;
+                const pixels = canvas.querySelectorAll('.pixel');
+                if (pixels[index]) revealPixel(pixels[index]);
+            });
+
+            // 자동 전개: 왼쪽→오른쪽, 윗줄→아랫줄 순서를 유지.
+            // 일정하게 한 칸씩 흐르지 않고, 1~3칸씩 순간적으로 '툭' 나온 뒤
+            // 멈췄다가 다음 묶음이 나타나도록 의도적으로 끊어진 리듬을 적용.
+            const stepSizes = [1, 2, 1, 3, 1, 2];
+            const pauseTimes = [400, 500, 320, 600, 350, 470];
+            let autoIndex = 0;
+            let stepIndex = 0;
+            const automaticPixels = () => canvas.querySelectorAll('.pixel');
+
+            function advanceAutomaticReveal() {
+                const pixels = automaticPixels();
+                if (autoIndex >= pixels.length) return;
+
+                const count = stepSizes[stepIndex % stepSizes.length];
+                for (let i = 0; i < count && autoIndex < pixels.length; i++) {
+                    const pixel = pixels[autoIndex++];
+                    // 마우스로 먼저 표시한 박스는 자동 전개가 덮어쓰지 않음.
+                    if (!pixel.classList.contains('active')) revealPixel(pixel);
+                }
+                const delay = pauseTimes[stepIndex % pauseTimes.length];
+                stepIndex++;
+                if (autoIndex < pixels.length) {
+                    setTimeout(advanceAutomaticReveal, delay);
+                }
+            }
+
+            createPixels();
+            setTimeout(advanceAutomaticReveal, 400);
+        });
+    </script>
+    <script>
+        // ← 이전(index1.html), → 다음(index4.html). Next 버튼 유지.
+        document.addEventListener('keydown', (event) => {
+            if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            const target = event.key === 'ArrowLeft' ? 'index1.html'
+                         : event.key === 'ArrowRight' ? 'index4.html'
+                         : null;
+            if (!target) return;
+            event.preventDefault();
+            window.location.href = target;
+        });
+    </script>
+</body>
+</html>
